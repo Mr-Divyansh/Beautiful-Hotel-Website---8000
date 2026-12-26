@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #0e2018;
+  --color-forest-900: #163024;
+  --color-forest-800: #1f4131;
+  --color-forest-700: #2a5440;
+  --color-sage-600: #4c6256;
+  --color-sage-500: #5c7065;
+  --color-ivory-50: #faf7f2;
+  --color-ivory-100: #f3ede2;
+  --color-ivory-200: #e7dfd0;
+  --color-ivory-border: #ddd3c2;
+  --color-gold-600: #8f6e34;
+  --color-gold-500: #a68548;
+  --color-gold-400: #c5a56a;
+  --color-gold-200: #e5d4b3;
+  --color-ink: #1a231e;
+  --color-ink-muted: #526058;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink);
+    scroll-padding-top: 84px;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Lightweight compositor-only reveal transitions honoring reduced motion */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-enter {
+  animation: fadeSlideUp 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle horizontal hover underline for navigation */
+.nav-link-rule {
+  position: relative;
+}
+
+.nav-link-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-rule:hover::after,
+.nav-link-rule[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block,
+  .reveal-block.is-visible,
+  .page-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .nav-link-rule::after {
+    transition: none !important;
+  }
+}
