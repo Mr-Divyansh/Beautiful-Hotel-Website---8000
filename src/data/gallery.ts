@@ -66,7 +66,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'double-room-visual',
     src: roomKingSuiteImg,
     alt: 'Illustrative interior visual of a serene double hotel room with ivory linens, teak headboard, and forest-green drapery',
-    title: 'Double Guest Room Presentation',
+    title: 'Double Occupancy Room Presentation',
     caption: 'Sample presentation slot for a verified double-occupancy room photograph.',
     category: 'rooms',
     categoryLabel: 'Rooms',
@@ -78,7 +78,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'twin-room-visual',
     src: roomTwinComfortImg,
     alt: 'Illustrative interior visual of a sunlit twin hotel room with two beds, wooden writing desk, and olive-green throws',
-    title: 'Twin Guest Room Presentation',
+    title: 'Twin Bed Room Presentation',
     caption: 'Sample presentation slot for a verified twin-bed room photograph.',
     category: 'rooms',
     categoryLabel: 'Rooms',
@@ -114,50 +114,69 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 
 export interface RoomShowcaseItem {
   id: string;
+  /** Exact name dynamically inserted into the WhatsApp booking message */
+  roomName: string;
   label: string;
-  title: string;
   summary: string;
   image: string;
   imageAlt: string;
   galleryId: string;
+  rateNote: string;
+  amenityHighlights: string[];
   details: { label: string; value: string }[];
-  inquiryPreset: string;
 }
 
 export const ROOM_SHOWCASE_ITEMS: RoomShowcaseItem[] = [
   {
-    id: 'sample-double-stay',
+    id: 'double-occupancy-room',
+    roomName: 'Double Occupancy Room',
     label: 'Sample Listing · Category Pending Confirmation',
-    title: 'Double Occupancy Room Showcase',
     summary:
-      'Placeholder listing prepared for Hotel Gulmarg’s primary double-bed room photography, verified bed size, room dimensions, and confirmed amenities once approved by management.',
+      'Calm double-bed accommodation presentation ready for Hotel Gulmarg’s verified photography, bed specifications, and room dimensions.',
     image: roomKingSuiteImg,
     imageAlt: 'Illustrative visual of a double hotel guest room prepared as a placeholder for Hotel Gulmarg photography',
     galleryId: 'double-room-visual',
+    rateNote: 'Tariff shared on enquiry',
+    amenityHighlights: ['Double bed layout', 'Climate control (confirm)', 'Attached bath (confirm)'],
     details: [
-      { label: 'Category Name', value: 'Pending client confirmation' },
+      { label: 'Category Status', value: 'Pending client confirmation' },
       { label: 'Tariff / Night', value: 'Shared on direct enquiry' },
-      { label: 'Inventory Count', value: 'Not displayed (confirm with hotel)' },
-      { label: 'Air Conditioning', value: 'To be confirmed per room type' },
+      { label: 'Room Count', value: 'Confirm with front desk' },
     ],
-    inquiryPreset: 'Double Room Enquiry',
   },
   {
-    id: 'sample-twin-stay',
+    id: 'twin-bed-room',
+    roomName: 'Twin Bed Guest Room',
     label: 'Sample Listing · Category Pending Confirmation',
-    title: 'Twin Bed Room Showcase',
     summary:
-      'Placeholder listing designed for guests travelling with colleagues or family who may request separate beds. Exact layout, inclusions, and availability must be confirmed directly.',
+      'Presentation slot for colleagues, friends, or family members preferring separate beds. Exact layout and inclusions are confirmed directly.',
     image: roomTwinComfortImg,
     imageAlt: 'Illustrative visual of a twin-bed guest room prepared as a placeholder for Hotel Gulmarg photography',
     galleryId: 'twin-room-visual',
+    rateNote: 'Tariff shared on enquiry',
+    amenityHighlights: ['Separate twin beds', 'Work desk (confirm)', 'Housekeeping (confirm)'],
     details: [
-      { label: 'Category Name', value: 'Pending client confirmation' },
+      { label: 'Category Status', value: 'Pending client confirmation' },
       { label: 'Tariff / Night', value: 'Shared on direct enquiry' },
-      { label: 'Occupancy Limit', value: 'To be confirmed by management' },
-      { label: 'Extra Bedding', value: 'Subject to availability on enquiry' },
+      { label: 'Extra Bedding', value: 'Subject to availability' },
     ],
-    inquiryPreset: 'Twin Room Enquiry',
+  },
+  {
+    id: 'family-group-stay',
+    roomName: 'Family / Group Stay',
+    label: 'Sample Listing · Multi-Room Enquiry',
+    summary:
+      'Flexible enquiry option for visiting families, academic groups, or wedding guests needing multiple rooms together on preferred dates.',
+    image: heroCourtyardImg,
+    imageAlt: 'Illustrative architectural hotel lobby and courtyard visual prepared for multi-room family stay enquiries',
+    galleryId: 'courtyard-lobby',
+    rateNote: 'Custom quote on enquiry',
+    amenityHighlights: ['Multiple room request', 'Adjacent rooms (confirm)', 'Group desk assistance'],
+    details: [
+      { label: 'Category Status', value: 'Pending client confirmation' },
+      { label: 'Group Tariff', value: 'Shared on direct enquiry' },
+      { label: 'Availability', value: 'Verified directly on WhatsApp' },
+    ],
   },
 ];
 

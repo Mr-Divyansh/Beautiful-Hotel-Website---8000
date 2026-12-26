@@ -19,7 +19,6 @@ export function EnquiryResultPanel({ message, heading, onReset }: EnquiryResultP
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2600);
     } catch {
-      // Fallback selection copy for restricted environments
       const textarea = document.createElement('textarea');
       textarea.value = message;
       textarea.style.position = 'fixed';
@@ -37,29 +36,29 @@ export function EnquiryResultPanel({ message, heading, onReset }: EnquiryResultP
     <div
       role="status"
       aria-live="polite"
-      className="mt-8 rounded-sm border border-[#163024]/25 bg-[#F3EDE2] p-6 sm:p-8 space-y-5"
+      className="page-enter mt-8 rounded-sm border border-[#12271D]/30 bg-[#F1EAE0] p-6 sm:p-8 space-y-5"
     >
       <div className="space-y-1.5">
-        <h3 className="font-display text-2xl font-medium text-[#163024]">{heading}</h3>
-        <p className="text-sm leading-relaxed text-[#526058]">
+        <h3 className="font-display text-2xl font-medium text-[#12271D]">{heading}</h3>
+        <p className="text-sm leading-relaxed text-[#505E56]">
           Enquiries are <strong>not delivered automatically</strong>. Your message has been
           formatted below so you can review it and send it manually via WhatsApp.
         </p>
       </div>
 
-      <pre className="whitespace-pre-wrap break-words rounded-sm border border-[#DDD3C2] bg-[#FAF7F2] p-4 font-sans text-sm leading-relaxed text-[#1A231E]">
+      <pre className="whitespace-pre-wrap break-words rounded-sm border border-[#DCD1BF] bg-[#FAF7F2] p-4 font-sans text-sm leading-relaxed text-[#18211C]">
         {message}
       </pre>
 
       {!hasVerifiedWhatsApp && (
-        <div className="rounded-sm border border-[#8F6E34]/35 bg-[#FAF7F2] px-4 py-3 text-sm text-[#1A231E]">
+        <div className="rounded-sm border border-[#8F6E34]/40 bg-[#FAF7F2] px-4 py-3 text-sm text-[#18211C]">
           <strong>Client confirmation required:</strong> Hotel Gulmarg’s official WhatsApp number
-          is not yet connected. You can copy the formatted enquiry above for testing or follow-up.
-          Once the hotel confirms its WhatsApp number in{' '}
-          <code className="text-xs font-mono bg-[#F3EDE2] px-1.5 py-0.5 rounded-sm">
+          is not yet configured. Copy the formatted enquiry above for testing, or add the verified
+          number in{' '}
+          <code className="text-xs font-mono bg-[#F1EAE0] px-1.5 py-0.5 rounded-sm">
             src/config/hotelConfig.ts
-          </code>
-          , the direct WhatsApp launch button activates automatically.
+          </code>{' '}
+          to enable direct WhatsApp launch.
         </div>
       )}
 
@@ -69,7 +68,7 @@ export function EnquiryResultPanel({ message, heading, onReset }: EnquiryResultP
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#163024] px-6 py-2.5 text-sm font-medium text-[#FAF7F2] transition-colors hover:bg-[#1F4131]"
+            className="btn-press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#12271D] px-6 py-2.5 text-sm font-medium text-[#FAF7F2] hover:bg-[#1E4030]"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             <span>Open in WhatsApp</span>
@@ -79,7 +78,7 @@ export function EnquiryResultPanel({ message, heading, onReset }: EnquiryResultP
           <button
             type="button"
             disabled
-            className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center gap-2 rounded-sm bg-[#526058]/35 px-6 py-2.5 text-sm font-medium text-[#1A231E]/60"
+            className="inline-flex min-h-[44px] cursor-not-allowed items-center justify-center gap-2 rounded-sm bg-[#505E56]/30 px-6 py-2.5 text-sm font-medium text-[#18211C]/60"
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp Number Pending</span>
@@ -89,7 +88,7 @@ export function EnquiryResultPanel({ message, heading, onReset }: EnquiryResultP
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#163024] px-5 py-2.5 text-sm font-medium text-[#163024] transition-colors hover:bg-[#163024] hover:text-[#FAF7F2]"
+          className="btn-press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#12271D] px-5 py-2.5 text-sm font-medium text-[#12271D] hover:bg-[#12271D] hover:text-[#FAF7F2]"
         >
           {copied ? (
             <>
@@ -108,14 +107,14 @@ export function EnquiryResultPanel({ message, heading, onReset }: EnquiryResultP
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-sm font-medium text-[#526058] underline underline-offset-4 hover:text-[#163024]"
+            className="inline-flex min-h-[44px] items-center justify-center px-3 py-2 text-sm font-medium text-[#505E56] underline underline-offset-4 hover:text-[#12271D]"
           >
             Edit Enquiry
           </button>
         )}
       </div>
 
-      <p className="text-xs text-[#526058]">
+      <p className="text-xs text-[#505E56]">
         When WhatsApp opens, please press the Send button inside WhatsApp to deliver your enquiry to
         the hotel desk.
       </p>

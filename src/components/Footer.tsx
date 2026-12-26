@@ -22,10 +22,9 @@ export function Footer() {
   const whatsappUrl = getWhatsAppUrl(`Hello ${HOTEL_CONFIG.name}, I would like to make an enquiry.`);
 
   return (
-    <footer className="bg-[#163024] text-[#FAF7F2] border-t border-[#2A5440]">
-      <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 lg:py-20">
+    <footer className="bg-[#0C1D15] text-[#FAF7F2] border-t border-[#28523E]">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          {/* Column 1: Brand identity */}
           <div className="md:col-span-5 space-y-4">
             <Link
               to="/"
@@ -33,16 +32,15 @@ export function Footer() {
             >
               {HOTEL_CONFIG.name}
             </Link>
-            <p className="text-sm text-[#C5A56A] tracking-wide">
+            <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#C8A96E]">
               {HOTEL_CONFIG.locationLabel}
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-[#D8D1C3]">
-              A dedicated multi-page hotel website presenting rooms, hospitality overview, banquet
-              enquiries, gallery visuals, and location directions.
+              A dedicated multi-page hotel experience featuring room selection, WhatsApp enquiry
+              booking, banquet enquiries, gallery previews, and local directions.
             </p>
           </div>
 
-          {/* Column 2: Navigation */}
           <div className="md:col-span-3 space-y-4">
             <h2 className="font-display text-lg font-medium text-[#FAF7F2]">Explore</h2>
             <ul className="space-y-2.5 text-sm text-[#D8D1C3]">
@@ -59,7 +57,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Verified Contact / Pending Placeholders */}
           <div className="md:col-span-4 space-y-4">
             <h2 className="font-display text-lg font-medium text-[#FAF7F2]">Contact &amp; Directions</h2>
             <div className="space-y-2.5 text-sm leading-relaxed text-[#D8D1C3]">
@@ -74,7 +71,7 @@ export function Footer() {
                 {hasVerifiedPhone ? (
                   <a
                     href={HOTEL_CONFIG.contact.phoneTel ?? undefined}
-                    className="text-[#FAF7F2] underline underline-offset-4 hover:text-[#E5D4B3]"
+                    className="text-[#FAF7F2] underline underline-offset-4 hover:text-[#E8D8B9]"
                   >
                     {HOTEL_CONFIG.contact.phoneDisplay}
                   </a>
@@ -90,7 +87,7 @@ export function Footer() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#FAF7F2] underline underline-offset-4 hover:text-[#E5D4B3]"
+                    className="text-[#FAF7F2] underline underline-offset-4 hover:text-[#E8D8B9]"
                   >
                     Open WhatsApp chat
                   </a>
@@ -104,7 +101,7 @@ export function Footer() {
                 {hasVerifiedEmail ? (
                   <a
                     href={`mailto:${HOTEL_CONFIG.contact.email}`}
-                    className="text-[#FAF7F2] underline underline-offset-4 hover:text-[#E5D4B3]"
+                    className="text-[#FAF7F2] underline underline-offset-4 hover:text-[#E8D8B9]"
                   >
                     {HOTEL_CONFIG.contact.email}
                   </a>
@@ -118,7 +115,7 @@ export function Footer() {
                   href={HOTEL_CONFIG.maps.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#C5A56A] underline underline-offset-4 hover:text-[#FAF7F2]"
+                  className="text-[#C8A96E] underline underline-offset-4 hover:text-[#FAF7F2]"
                 >
                   Google Maps Directions
                 </a>
@@ -127,7 +124,7 @@ export function Footer() {
                     href={HOTEL_CONFIG.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#C5A56A] underline underline-offset-4 hover:text-[#FAF7F2]"
+                    className="text-[#C8A96E] underline underline-offset-4 hover:text-[#FAF7F2]"
                   >
                     Instagram
                   </a>
@@ -137,7 +134,7 @@ export function Footer() {
                     href={HOTEL_CONFIG.socials.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#C5A56A] underline underline-offset-4 hover:text-[#FAF7F2]"
+                    className="text-[#C8A96E] underline underline-offset-4 hover:text-[#FAF7F2]"
                   >
                     Facebook
                   </a>
@@ -147,7 +144,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-[#2A5440] pt-6 text-xs text-[#B8C4BC] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[#28523E] pt-6 text-xs text-[#B8C4BC] sm:flex-row sm:items-center sm:justify-between">
           <p className="tabular-nums">
             © {year} {HOTEL_CONFIG.name}, {HOTEL_CONFIG.locationLabel}.
           </p>

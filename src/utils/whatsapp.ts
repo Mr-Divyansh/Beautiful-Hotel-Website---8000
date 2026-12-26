@@ -1,5 +1,15 @@
 import { HOTEL_CONFIG } from '../config/hotelConfig';
 
+export interface RoomBookingPayload {
+  roomName: string;
+  checkIn?: string;
+  checkOut?: string;
+  guests?: string;
+  guestName?: string;
+  phone?: string;
+  notes?: string;
+}
+
 export interface RoomEnquiryPayload {
   name: string;
   phone: string;
@@ -27,30 +37,56 @@ export interface ContactEnquiryPayload {
   message: string;
 }
 
-export function buildRoomEnquiryMessage(payload: RoomEnquiryPayload): string {
+/**
+ * Formats the direct one-click Room Selection -> Book Now WhatsApp message.
+ * Inserts the exact dynamically selected room name and any optional stay details.
+ */
+export function buildRoomBookingMessage(payload: RoomBookingPayload): string {
   const lines = [
-    `Hello ${HOTEL_CONFIG.name},`,
+    `Hello ${HOTEL_CONFIG.name}!`,
     '',
-    'I would like to make a room enquiry:',
-    `Name: ${payload.name.trim()}`,
-    `Phone: ${payload.phone.trim()}`,
-    `Enquiry Type: ${payload.roomPreference.trim()}`,
+    'I am interested in booking the following room:',
+    '',
+    `Hotel: ${HOTEL_CONFIG.name}`,
+    `Selected Room: ${payload.roomName.trim()}`,
   ];
 
-  if (payload.checkIn) lines.push(`Preferred Check-In: ${payload.checkIn}`);
-  if (payload.checkOut) lines.push(`Preferred Check-Out: ${payload.checkOut}`);
-  if (payload.guests) lines.push(`Guests: ${payload.guests}`);
+  if (payload.checkIn) lines.push(`Check-In Date: ${payload.checkIn}`);
+  if (payload.checkOut) lines.push(`Check-Out Date: ${payload.checkOut}`);
+  if (payload.guests && payload.guests.trim()) lines.push(`Guests: ${payload.guests.trim()}`);
+  if (payload.guestName && payload.guestName.trim()) {
+    lines.push(`Guest Name: ${payload.guestName.trim()}`);
+  }
+  if (payload.phone && payload.phone.trim()) {
+    lines.push(`Phone: ${payload.phone.trim()}`);
+  }
+  if (payload.notes && payload.notes.trim()) {
+    lines.push(`Additional Requirements: ${payload.notes.trim()}`);
+  }
 
-  lines.push(`Details: ${payload.message.trim()}`);
   lines.push('');
-  lines.push('Please share availability, confirmed room details, and tariff.');
+  lines.push('Please share the availability and booking details.');
+  lines.push('');
+  lines.push('Thank you!');
 
   return lines.join('\n');
 }
 
+export function buildRoomEnquiryMessage(payload: RoomEnquiryPayload): string {
+  return buildRoomBookingMessage({
+    roomName: payload.roomPreference,
+    checkIn: payload.checkIn,
+    checkOut: payload.checkOut,
+    guests: payload.guests,
+    guestName: payload.name,
+    phone: payload.phone,
+    notes: payload.message,
+  });
+}
+
 export function buildEventEnquiryMessage(payload: EventEnquiryPayload): string {
   const lines = [
-    `Hello ${HOTEL_CONFIG.name},`,
+    `Hello ${HOTEL_CONFIG.name}!`,
     '',
     'I would like to enquire about hosting an event:',
     `Name: ${payload.name.trim()}`,
@@ -66,13 +102,15 @@ export function buildEventEnquiryMessage(payload: EventEnquiryPayload): string {
 
   lines.push('');
   lines.push('Please share hall availability, confirmed capacity, and package details.');
+  lines.push('');
+  lines.push('Thank you!');
 
   return lines.join('\n');
 }
 
 export function buildContactEnquiryMessage(payload: ContactEnquiryPayload): string {
   const lines = [
-    `Hello ${HOTEL_CONFIG.name},`,
+    `Hello ${HOTEL_CONFIG.name}!`,
     '',
     'General enquiry from the website:',
     `Name: ${payload.name.trim()}`,
