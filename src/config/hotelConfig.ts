@@ -28,7 +28,7 @@ export const HOTEL_CONFIG = {
   shortCity: 'Aligarh',
   locationLabel: 'Aligarh, Uttar Pradesh',
   country: 'India',
-  siteUrl: envSiteUrl, // When null, falls back to window.location.origin at runtime.
+  siteUrl: envSiteUrl ?? 'https://beautiful-hotel-website-8000.vercel.app',
   ogImagePath: '/og-hotel-gulmarg.jpg',
   ogImageWidth: 1200,
   ogImageHeight: 630,

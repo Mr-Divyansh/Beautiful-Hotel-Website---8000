@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hotel Gulmarg">
-  <rect width="64" height="64" fill="#163024" />
-  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#C5A56A" stroke-width="1.5" />
-  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="1" fill="#FAF7F2">HG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hotel Gulmarg emblem">
+  <rect width="64" height="64" rx="4" fill="#12271D" />
+  <rect x="4" y="4" width="56" height="56" rx="2" fill="none" stroke="#C8A96E" stroke-width="1.4" />
+  <path d="M18 50V30a14 14 0 0 1 28 0v20" fill="none" stroke="#C8A96E" stroke-width="1.6" />
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="0.5" fill="#FAF7F2">HG</text>
+  <line x1="22" y1="49.5" x2="42" y2="49.5" stroke="#C8A96E" stroke-width="1.2" />
 </svg>

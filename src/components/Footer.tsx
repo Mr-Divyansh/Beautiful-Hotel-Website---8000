@@ -8,6 +8,7 @@ import {
   hasVerifiedWhatsApp,
 } from '../config/hotelConfig';
 import { getWhatsAppUrl } from '../utils/whatsapp';
+import { BrandMark } from './BrandMark';
 
 const FOOTER_LINKS = [
   { to: '/', label: 'Home' },
@@ -28,9 +29,10 @@ export function Footer() {
           <div className="md:col-span-5 space-y-4">
             <Link
               to="/"
-              className="font-display text-3xl font-medium tracking-tight text-[#FAF7F2] inline-block"
+              className="inline-flex items-center gap-3 font-display text-3xl font-medium tracking-tight text-[#FAF7F2]"
             >
-              {HOTEL_CONFIG.name}
+              <BrandMark className="h-9 w-9 shrink-0" />
+              <span>{HOTEL_CONFIG.name}</span>
             </Link>
             <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#C8A96E]">
               {HOTEL_CONFIG.locationLabel}

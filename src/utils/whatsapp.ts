@@ -45,27 +45,30 @@ export function buildRoomBookingMessage(payload: RoomBookingPayload): string {
   const lines = [
     `Hello ${HOTEL_CONFIG.name}!`,
     '',
-    'I am interested in booking the following room:',
+    'I would like to enquire about booking a room.',
     '',
     `Hotel: ${HOTEL_CONFIG.name}`,
     `Selected Room: ${payload.roomName.trim()}`,
   ];
 
-  if (payload.checkIn) lines.push(`Check-In Date: ${payload.checkIn}`);
-  if (payload.checkOut) lines.push(`Check-Out Date: ${payload.checkOut}`);
-  if (payload.guests && payload.guests.trim()) lines.push(`Guests: ${payload.guests.trim()}`);
+  if (payload.checkIn) lines.push(`Check-in Date: ${payload.checkIn}`);
+  if (payload.checkOut) lines.push(`Check-out Date: ${payload.checkOut}`);
+  if (payload.guests && payload.guests.trim()) {
+    lines.push(`Number of Guests: ${payload.guests.trim()}`);
+  }
   if (payload.guestName && payload.guestName.trim()) {
     lines.push(`Guest Name: ${payload.guestName.trim()}`);
   }
   if (payload.phone && payload.phone.trim()) {
     lines.push(`Phone: ${payload.phone.trim()}`);
   }
-  if (payload.notes && payload.notes.trim()) {
-    lines.push(`Additional Requirements: ${payload.notes.trim()}`);
-  }
 
   lines.push('');
-  lines.push('Please share the availability and booking details.');
+  lines.push(
+    `Special Request: ${payload.notes && payload.notes.trim() ? payload.notes.trim() : 'None'}`
+  );
+  lines.push('');
+  lines.push('Please confirm availability and share the booking details.');
   lines.push('');
   lines.push('Thank you!');
 

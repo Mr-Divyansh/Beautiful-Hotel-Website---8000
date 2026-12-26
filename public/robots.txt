@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://beautiful-hotel-website-8000.vercel.app/sitemap.xml
